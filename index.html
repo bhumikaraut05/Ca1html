@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiple Layouts</title>
+    <style>
+        .layout-wrapper {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            align-items: flex-start;
+            margin: 20px 0;
+        }
+        .container, .container2, .container3 {
+            background: #fff;
+            width: 350px;
+            min-height: 80vh;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #0001;
+        }
+        /* First layout: 5 rows */
+        .container {
+            display: grid;
+            grid-template-rows: repeat(5, 1fr);
+            grid-template-columns: 1fr;
+            gap: 10px;
+            height: 80vh;
+        }
+        /* Second layout: header, nav+main+aside, footer */
+        .container2 {
+            display: grid;
+            grid-template-rows: 1fr 2fr 1fr;
+            gap: 10px;
+            height: 80vh;
+        }
+        .row2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            height: 100%;
+        }
+        .row2-main, .row2-aside {
+            padding: 20px;
+            border: 1px solid #ccc;
+        }
+        /* Third layout: header, 2 rows of 3 columns, footer */
+        .container3 {
+            display: grid;
+            grid-template-rows: 1fr 1fr 1fr 1fr;
+            gap: 10px;
+            height: 80vh;
+        }
+        .row3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            height: 100%;
+        }
+        .row3-col {
+            padding: 20px;
+            border: 1px solid #ccc;
+        }
+        /* Common styles */
+        header {
+            background: #add8e6;
+            padding: 20px;
+            border: 1px solid #ccc;
+        }
+        nav {
+            background: #003366;
+            color: #fff;
+            padding: 20px;
+            border: 1px solid #ccc;
+        }
+        main {
+            background: #e6e6fa;
+            padding: 20px;
+            border: 1px solid #ccc;
+        }
+        .aside-row, .row2-aside, .row3-col.aside {
+            background: #4b006e;
+            color: #fff;
+        }
+        .aside-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            height: 100%;
+        }
+        .aside-col {
+            background: #4b006e;
+            color: #fff;
+            padding: 20px;
+            border: 1px solid #ccc;
+        }
+        footer {
+            background: orange;
+            padding: 20px;
+            border: 1px solid #ccc;
+        }
+        main ul, .row2-main ul, .row3-col.main ul {
+            list-style: none;
+            padding: 0;
+        }
+        main li, .row2-main li, .row3-col.main li {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="layout-wrapper">
+        <!-- First layout: 5 rows -->
+        <div class="container">
+            <header>
+                <h2>Header</h2>
+            </header>
+            <nav>
+                <h3>Navigation</h3>
+                <ul>
+                    <li>Inbox</li>
+                    <li>Sent</li>
+                    <li>Drafts</li>
+                </ul>
+            </nav>
+            <main>
+                <h3>Email List</h3>
+                <ul>
+                    <li>Email 1: Welcome!</li>
+                    <li>Email 2: Meeting Reminder</li>
+                    <li>Email 3: Newsletter</li>
+                </ul>
+            </main>
+            <div class="aside-row">
+                <div class="aside-col">
+                    <h3>Aside 1</h3>
+                    <p>Additional Info 1</p>
+                </div>
+                <div class="aside-col">
+                    <h3>Aside 2</h3>
+                    <p>Additional Info 2</p>
+                </div>
+                <div class="aside-col">
+                    <h3>Aside 3</h3>
+                    <p>Additional Info 3</p>
+                </div>
+            </div>
+            <footer>
+                <h3>Footer</h3>
+                <p>&copy; 2025</p>
+            </footer>
+        </div>
+        <!-- Second layout: header, nav+main+aside, footer -->
+        <div class="container2">
+            <header>
+                <h2>Header 2</h2>
+            </header>
+            <div class="row2">
+                <nav>
+                    <h3>Navigation 2</h3>
+                    <ul>
+                        <li>Inbox</li>
+                        <li>Sent</li>
+                        <li>Drafts</li>
+                    </ul>
+                </nav>
+                <div>
+                    <div class="row2-main" style="background:#e6e6fa;">
+                        <h3>Main 2</h3>
+                        <ul>
+                            <li>Email A: Hello!</li>
+                            <li>Email B: Update</li>
+                        </ul>
+                    </div>
+                    <div class="row2-aside" style="background:#4b006e; color:#fff;">
+                        <h3>Aside 2</h3>
+                        <p>More Info 2</p>
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <h3>Footer 2</h3>
+                <p>&copy; 2025</p>
+            </footer>
+        </div>
+        <!-- Third layout: header, 2 rows of 3 columns, footer -->
+        <div class="container3">
+            <header>
+                <h2>Header 3</h2>
+            </header>
+            <div class="row3">
+                <div class="row3-col nav" style="background:#003366; color:#fff;">
+                    <h3>Nav 3A</h3>
+                    <ul>
+                        <li>Inbox</li>
+                        <li>Sent</li>
+                    </ul>
+                </div>
+                <div class="row3-col main" style="background:#e6e6fa;">
+                    <h3>Main 3A</h3>
+                    <ul>
+                        <li>Email X</li>
+                        <li>Email Y</li>
+                    </ul>
+                </div>
+                <div class="row3-col aside" style="background:#4b006e;">
+                    <h3>Aside 3A</h3>
+                    <p>Info A</p>
+                </div>
+            </div>
+            <div class="row3">
+                <div class="row3-col nav" style="background:#003366; color:#fff;">
+                    <h3>Nav 3B</h3>
+                    <ul>
+                        <li>Drafts</li>
+                        <li>Spam</li>
+                    </ul>
+                </div>
+                <div class="row3-col main" style="background:#e6e6fa;">
+                    <h3>Main 3B</h3>
+                    <ul>
+                        <li>Email Z</li>
+                        <li>Email W</li>
+                    </ul>
+                </div>
+                <div class="row3-col aside" style="background:#4b006e;">
+                    <h3>Aside 3B</h3>
+                    <p>Info B</p>
+                </div>
+            </div>
+            <footer>
+                <h3>Footer 3</h3>
+                <p>&copy; 2025</p>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>
